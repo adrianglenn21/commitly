@@ -28,6 +28,68 @@ no SaaS, no Docker, your Git history never leaves your machine.
 
 Commit counts and line changes are presented as *activity indicators*, not effort measurements.
 
+## UI / UX Design
+
+Commitly's interface is dark-first and data-dense, inspired by Linear, Vercel and
+GitHub Insights — built to feel like a professional engineering tool, not a demo.
+
+### Design principles
+
+- **Charcoal surfaces, one accent** — layered neutral backgrounds (`#09090b` →
+  `#17171a`) with hairline borders; emerald is reserved for primary actions,
+  active states, positive deltas and the contribution-calendar intensity scale.
+- **Density over decoration** — compact 13–14px typography, tight tables and
+  KPI strips instead of oversized cards. No glassmorphism, gradients or
+  decorative charts: every visualization carries a tooltip and axis context.
+- **Honest data** — counts are labeled as *activity indicators*, comparisons
+  always name their period, and empty states explain the next action
+  (e.g. “connect an account” / “import a local repository”).
+- **Consistent feedback** — loading spinners, inline error banners with retry,
+  and mutation confirmations (sync results, saved settings, recalculated
+  classifications) in the same visual language everywhere.
+
+### Component system — shadcn/ui on Radix
+
+| Component | Where it appears |
+|---|---|
+| **Button** | Primary/secondary/ghost/danger actions, wizard navigation |
+| **Select** (Radix) | Global filters (period · account · repository), account pickers, category/rule forms |
+| **Dialog** (Radix) | 7-step setup wizard, commit detail, repository detail, edit forms |
+| **Tabs** (Radix) | Settings sections: Connections · SSH Keys · Monitoring · Synchronization · General |
+| **Checkbox** (Radix) | Repository discovery/selection, comparison toggles |
+| **Switch** (Radix) | Repository monitoring on/off |
+| **Badge** | Connection & sync statuses, categories, classifications |
+| **Table** (TanStack) | Repositories, Commit Explorer (sortable, paginated), sync logs |
+| **Card / Input / Label** | KPI cards, chart panels, forms (React Hook Form + Zod) |
+
+### Key screens
+
+- **Overview** — eight KPI cards with previous-period deltas, commit-activity
+  area chart, commits-by-repository bars, category share and sync status.
+- **Activity calendar** — 12-month contribution grid with hover values,
+  click-a-day commit drill-down, longest/current streaks.
+- **Commit analytics** — daily/weekly/monthly grain toggle, added-vs-deleted
+  trends, weekday & hour patterns, languages by file extension.
+- **Feature intelligence** — category donut + distribution bars, top-features
+  chart, and classification management (custom categories, keyword rules,
+  manual corrections with “verified” badges).
+- **Git account wizard** — seven guided steps (connection → SSH auth → host
+  verification → test → discovery → selection → done) with progress
+  indicators and inline validation.
+- **Reports** — daily/weekly/monthly/yearly toggle, accomplishments pulled
+  from real commit subjects, category/feature breakdowns, CSV/PDF export.
+
+### Interaction & accessibility
+
+- A **sticky global filter bar** (period, Git account, repository, custom
+  date range) applies to every analytics page consistently.
+- Radix primitives provide **keyboard navigation, visible focus rings,
+  ESC-to-close dialogs, overlay-click dismissal and ARIA attributes**.
+- **TanStack Query** caching and retries keep navigation instant; charts
+  re-render from live API data only — nothing is hardcoded.
+- **Responsive**: the sidebar collapses to a top navigation bar on narrow
+  screens; desktop is the primary target.
+
 ## Requirements
 
 | Tool | Version |
