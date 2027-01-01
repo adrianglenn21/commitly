@@ -36,8 +36,10 @@ _Screenshots use dummy demo data (`acme-dashboard`, `sensor-api`, `task-board`).
 | :---: | :---: |
 | <img src="docs/screenshots/calendar.png" alt="Activity calendar" width="100%" /> | <img src="docs/screenshots/analytics.png" alt="Commit analytics" width="100%" /> |
 | **Activity calendar** | **Commit analytics** |
-| <img src="docs/screenshots/features.png" alt="Feature intelligence" width="100%" /> | <img src="docs/screenshots/commits.png" alt="Commit explorer" width="100%" /> |
-| **Feature intelligence** | **Commit explorer** |
+
+<img src="docs/screenshots/features.png" alt="Feature intelligence" width="100%" />
+
+**Feature intelligence**
 
 </div>
 
