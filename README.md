@@ -26,6 +26,8 @@ no SaaS, no Docker, your Git history never leaves your machine.
 
 ## Screenshots
 
+_Screenshots use dummy demo data (`acme-dashboard`, `sensor-api`, `task-board`)._
+
 <div align="center">
 
 <img src="docs/screenshots/overview.png" alt="Commitly overview dashboard" width="100%" />
