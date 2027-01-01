@@ -1,19 +1,45 @@
+<div align="center">
+
+<img src="docs/assets/logo.png" alt="Commitly logo" width="128" height="128" />
+
 # Commitly
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5F-3178C6?logo=typescript&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+---
 
-> **Personal Git activity analytics platform**
->
+**Personal Git activity analytics for self-hosted servers.**<br>
+Connect once via SSH, monitor every repository, and turn commit history into calendars, analytics,<br>
+feature intelligence and reports. No SaaS, no Docker — your Git history never leaves your machine.
+
+![platform](https://img.shields.io/badge/platform-self--hosted-2ea043?style=flat-square)
+![stack](https://img.shields.io/badge/stack-React%20%7C%20TypeScript%20%7C%20Vite-007acc?style=flat-square)
+![backend](https://img.shields.io/badge/backend-FastAPI%20%7C%20SQLite-009688?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+
+</div>
+
 > Understand your work. Measure your progress. Build with intention.
 
 Commitly connects **once** to your self-hosted Git server, then monitors many repositories
 from a single dashboard. It collects commit history into a local database, classifies your
 work into features and categories, and turns it into meaningful analytics and reports —
 no SaaS, no Docker, your Git history never leaves your machine.
+
+## Screenshots
+
+<div align="center">
+
+<img src="docs/screenshots/overview.png" alt="Commitly overview dashboard" width="100%" />
+
+| | |
+| :---: | :---: |
+| <img src="docs/screenshots/calendar.png" alt="Activity calendar" width="100%" /> | <img src="docs/screenshots/analytics.png" alt="Commit analytics" width="100%" /> |
+| **Activity calendar** | **Commit analytics** |
+| <img src="docs/screenshots/features.png" alt="Feature intelligence" width="100%" /> | <img src="docs/screenshots/repositories.png" alt="Repositories" width="100%" /> |
+| **Feature intelligence** | **Repositories** |
+| <img src="docs/screenshots/commits.png" alt="Commit explorer" width="100%" /> | <img src="docs/screenshots/reports.png" alt="Monthly report" width="100%" /> |
+| **Commit explorer** | **Monthly report** |
+
+</div>
 
 ## What it does
 
