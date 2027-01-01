@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useSearchParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts"
 import { Download, FileText, FileSpreadsheet, ListChecks } from "lucide-react"
@@ -16,8 +17,13 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 
 export default function ReportsPage() {
   const { filters } = useFilters()
-  const [kind, setKind] = React.useState<"daily" | "weekly" | "monthly" | "yearly">("daily")
-  const [date, setDate] = React.useState(() => new Date().toISOString().slice(0, 10))
+  const [searchParams] = useSearchParams()
+  const paramKind = searchParams.get("kind")
+  const paramDate = searchParams.get("date")
+  const [kind, setKind] = React.useState<"daily" | "weekly" | "monthly" | "yearly">(
+    paramKind === "weekly" || paramKind === "monthly" || paramKind === "yearly" ? paramKind : "daily")
+  const [date, setDate] = React.useState(() =>
+    paramDate && /^\d{4}-\d{2}-\d{2}$/.test(paramDate.slice(0, 10)) ? paramDate.slice(0, 10) : new Date().toISOString().slice(0, 10))
   const [exporting, setExporting] = React.useState<string | null>(null)
 
   const path = `/api/v1/reports/${kind}`
